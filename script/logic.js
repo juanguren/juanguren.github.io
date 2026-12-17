@@ -46,7 +46,7 @@ const emailButton = () => {
   const email_button = document.querySelectorAll(".email-button");
   email_button.forEach((btn) => {
     btn.addEventListener("click", () => {
-      location.href = "mailto:juan_fe_7@live.com";
+      location.href = "mailto:juangurenx@gmail.com";
     });
   });
 };
