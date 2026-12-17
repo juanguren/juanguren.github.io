@@ -1,331 +1,180 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/styles/main.css" />
+    <title>Juan Felipe Aranguren | Storyteller, Narrative Strategist &amp; Engineer</title>
+    <meta name="description" content="Juan Felipe Aranguren: purpose-driven storyteller, narrative strategist and engineer creating and scaling positive systems." />
+    <script>
+      /* restore the saved theme and language before first paint, so there is no flash */
+      try {
+        var d = document.documentElement;
+        d.dataset.theme = localStorage.getItem("jfa-theme") === "night" ? "night" : "day";
+        if (localStorage.getItem("jfa-lang") === "es") d.lang = "es";
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.css"
-    />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&family=Open+Sans:wght@300&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <title>Juan Felipe | Engineer & Business Manager</title>
+    <link rel="stylesheet" href="assets/site.css" />
   </head>
   <body>
-    <div id="header-section"></div>
-    <nav>
-      <section class="header-logo">
-        <h2>
-          <a href="#header-section">JFA</a>
-        </h2>
-        <img src="" alt="" />
-      </section>
-      <section id="hamburguer-icon">
-        <div class="bar1"></div>
-        <div class="bar2"></div>
-        <div class="bar3"></div>
-      </section>
-      <section class="menu" id="old-menu">
-        <ul>
-          <li><a href="#about-section">About</a></li>
-          <li><a href="#projects-section">Work</a></li>
-          <li><a href="#contact-section">Contact</a></li>
-        </ul>
-      </section>
-      <section class="menu" id="mobile-menu" style="display: none">
-        <ul>
-          <li><a href="#about-section">About</a></li>
-          <li><a href="#projects-section">Work</a></li>
-          <li><a href="#contact-section">Contact</a></li>
-        </ul>
-      </section>
-    </nav>
-    <main class="main-container">
-      <div class="main-greet">
-        <h1>Hi I'm</h1>
-        <h1>Juan Felipe Aranguren.</h1>
-        <h1>
-          I create and scale positive systems for
-          <span id="for-array" class="">impact.</span>
-        </h1>
-        <p>
-          I'm a purpose-driven <b>Storyteller, Narrative Strategist & Engineer.</b>
-          Drawn to positive-impact systems by way of love, culture, empathy, ancestral wisdom, technology & economics, and overall, infinite hope.
-        </p>
+    <!-- Night scene (mycelium): fixed behind everything, only visible in night mode -->
+    <div class="scene" aria-hidden="true">
+      <div class="roots" id="mycelium"></div>
+      <div class="stars" id="stars"></div>
+      <div class="moon"></div>
+      <div class="hills">
+        <div class="hill hill-back"></div>
+        <div class="hill hill-mid"></div>
+        <div class="hill hill-front"></div>
+        <div class="fireflies" id="fireflies"></div>
       </div>
-      <div class="main-buttons">
-        <a><button class="email-button">Get In Touch</button></a>
-        <a href="https://standardresume.co/r/juanguren" target="blank">
-          <button>Resume</button>
-        </a>
+    </div>
+
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="JFA, back to top" data-i18n-aria="brand_aria">JFA</a>
+      <nav aria-label="Primary" data-i18n-aria="nav_aria">
+        <ul>
+          <li><a href="#about" data-i18n="nav_about">About</a></li>
+          <li><a href="#work" data-i18n="nav_work">Work</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="toggles">
+        <button class="toggle theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch to night mode">
+          <span class="knob"></span>
+        </button>
+        <button class="toggle lang-toggle" id="langToggle" type="button" aria-label="Cambiar a español">
+          <span class="lang-thumb"></span>
+          <span class="lang-opt">EN</span>
+          <span class="lang-opt">ES</span>
+        </button>
       </div>
-      <div id="about-section"></div>
-      <div class="about">
-        <h2>About Me:</h2>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>Juan is a storyteller and narrative strategist working
-              at the intersection of ancestral wisdom and contemporary social and ecological challenges.
-              Formed across engineering, climate tech, carbon accounting and business, and equally across
-              story, ceremony and living wisdom. He moves between worlds guided by a deep calling towards
-              nurturing futures rooted in unity, hope, nature and play.</p>
-            <br />
-            <p>Fellow at the
-              <a href="https://www.bio-leadership.org/" target="_blank" rel="noopener"
-                >Bio Leadership Project</a
-              > and founding member of the
-              <a href="https://climatebase.org/fellowship" target="_blank" rel="noopener"
-                >Climatebase Fellowship</a
-              >.</p>
-            <br />
-            <p>Active practitioner of Vipassana. I love sharing stories, breathing, singing, dancing and
-              biking through mountains. Currently learning about community building, narratives,
-              wellbeing economies and creative writing. ⚡</p>
+    </header>
+
+    <main id="main">
+      <section class="hero meadow-host" id="top" data-stage="1">
+        <canvas class="field" aria-hidden="true"></canvas>
+        <div class="hero-text">
+          <p class="hello" data-i18n="hello">Hi I'm</p>
+          <h1 class="name">Juan Felipe <span class="name-last">Aranguren.</span></h1>
+          <p class="tagline"><span data-i18n="tagline">Stories, communities, and regenerative systems for</span> <span class="rotator" id="rotator" aria-live="off">impact.</span></p>
+          <p class="intro" data-i18n="intro">I'm a purpose-driven <b>Storyteller, Narrative Strategist &amp; Engineer.</b> Drawn to positive-impact systems by way of love, culture, empathy, ancestral wisdom, technology &amp; economics, and overall, infinite hope.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="mailto:juan_fe_7@live.com" data-i18n="get_in_touch">Get In Touch</a>
+            <a class="btn btn-ghost" href="https://standardresume.co/r/juanguren" target="_blank" rel="noopener" data-i18n="resume">Resume</a>
           </div>
+          <p class="hint hint-day" aria-hidden="true" data-i18n="hint_day">Move through the grass. Click to blow the seeds.</p>
+          <p class="hint hint-night" aria-hidden="true"><span class="pulse"></span><span data-i18n="hint_night">Click anywhere to plant a spore</span></p>
         </div>
-      </div>
-      <div id="projects-section"></div>
-      <div class="projects">
-        <h2>Some Things I've Built:</h2>
-        <div class="proj">
-          <div class="kindo project-grid"></div>
-            <img
-              class="project-image-kindo"
-              src="https://github.com/juanguren/juanguren.github.io/blob/master/other/images/kindo-logo.jpeg?raw=true"
-              alt="kindo temporal logo"
-            />
-            <div class="project-description">
+      </section>
+
+      <section class="section about" id="about">
+        <header class="section-head"><h2 data-i18n="about_h">About <em>Me</em></h2></header>
+        <div class="about-body">
+          <p class="lead" data-i18n="about_lead">Juan is a storyteller and narrative strategist working at the intersection of ancestral wisdom and contemporary social and ecological challenges. Formed across engineering, climate tech, carbon accounting and business, and equally across story, ceremony and living wisdom. He moves between worlds guided by a deep calling towards nurturing futures rooted in unity, hope, nature and play.</p>
+          <p data-i18n="about_fellow">Fellow at the <a href="https://www.bio-leadership.org/" target="_blank" rel="noopener">Bio Leadership Project</a> and founding member of the <a href="https://climatebase.org/fellowship" target="_blank" rel="noopener">Climatebase Fellowship</a>.</p>
+          <p data-i18n="about_rest">Active practitioner of Vipassana. I love sharing stories, breathing, singing, dancing and biking through mountains. Currently learning about community building, narratives, wellbeing economies and creative writing. ⚡</p>
+        </div>
+      </section>
+
+      <div class="band meadow-host" data-stage="2" aria-hidden="true"><canvas class="field"></canvas></div>
+
+      <section class="section work" id="work">
+        <header class="section-head"><h2 data-i18n="work_h">Some Things <em>I've Built</em></h2></header>
+        <div class="work-list" id="nodes">
+          <article class="work-item" data-id="kindo">
+            <div class="pebble is-logo"><img src="other/images/kindo-logo.jpeg" alt="Kindo logo" data-i18n-alt="kindo_alt" width="762" height="392" loading="lazy" /></div>
+            <div class="work-body">
+              <p class="num" aria-hidden="true">01</p>
               <h3>Kindo</h3>
-              <p>
-                Spanish-speaking community & regeneration catalyst. We showcase stories of humans building a regenerative future, today. <br>
-                We then partner with them, to bring about change.
-              </p>
-              <ul class="project-stack">
-                <li>Hope</li>
-                <li>Creative Writing</li>
-                <li>Strategic Partnerships</li>
-                <li>Community Building</li>
-                <li>Storytelling</li>
+              <p class="desc" data-i18n="kindo_desc">Spanish-speaking community &amp; regeneration catalyst. We showcase stories of humans building a regenerative future, today. <br />We then partner with them, to bring about change.</p>
+              <ul class="stack">
+                <li data-i18n="kindo_t1">Hope</li>
+                <li data-i18n="kindo_t2">Creative Writing</li>
+                <li data-i18n="kindo_t3">Strategic Partnerships</li>
+                <li data-i18n="kindo_t4">Community Building</li>
+                <li data-i18n="kindo_t5">Storytelling</li>
               </ul>
-              <div class="link-box">
-                <a
-                  href="https://linktr.ee/kindo_positivo"
-                  target="blank"
-                >
-                  <img class="git" src="./styles/icons/linktree-logo-icon.svg" alt="" />
-                </a>
+              <div class="links">
+                <a href="https://linktr.ee/kindo_positivo" target="_blank" rel="noopener">Linktree <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-          </div>
-          <div class="global_array project-grid">
-            <img
-              class="project-image"
-              src="https://github.com/juanguren/Serverless_Apps/blob/main/global_storage/media/other/post.png?raw=true"
-              alt="global_array_image"
-            />
-            <div class="project-description">
-              <h3>Global Array</h3>
-              <p>
-                Serverless API for (JSON) data storage. Perform CRUD operations
-                using a single URL.
-              </p>
-              <ul class="project-stack">
-                <li>Node.js</li>
-                <li>Typescript</li>
-                <li>Serverless Cloud</li>
-                <li>Redis</li>
-                <li>SendGrid</li>
-                <li>Jest</li>
-              </ul>
-              <div class="link-box">
-                <a
-                  href="https://github.com/juanguren/Serverless_Apps/tree/main/global_storage"
-                  target="blank"
-                >
-                  <img class="git" src="./styles/icons/github.svg" alt="" />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="bookPortal project-grid">
-            <img
-              class="project-image"
-              src="https://github.com/juanguren/web3_BookPortal/blob/main/bookPortal.png?raw=true"
-              alt="BookPortal"
-            />
-            <div class="project-description">
+          </article>
+
+          <article class="work-item" data-id="bookportal">
+            <div class="pebble"><img src="https://github.com/juanguren/web3_BookPortal/blob/main/bookPortal.png?raw=true" alt="BookPortal screenshot" data-i18n-alt="bookportal_alt" loading="lazy" /></div>
+            <div class="work-body">
+              <p class="num" aria-hidden="true">02</p>
               <h3>BookPortal</h3>
-              <p>
-                A dApp for sharing your favorite books on the Blockchain.
-                (Rinkeby)
-              </p>
-              <ul class="project-stack">
+              <p class="desc" data-i18n="bookportal_desc">A dApp for sharing your favorite books on the Blockchain. (Rinkeby)</p>
+              <ul class="stack">
                 <li>Solidity</li>
                 <li>React</li>
                 <li>Hardhat</li>
                 <li>Eth.js</li>
                 <li>Metamask</li>
               </ul>
-              <div class="link-box">
-                <a
-                  href="https://github.com/juanguren/web3_BookPortal"
-                  target="blank"
-                >
-                  <img class="git" src="./styles/icons/github.svg" alt="" />
-                </a>
-                <a href="https://bookportal.on.fleek.co/" target="blank">
-                  <img
-                    class="view-link"
-                    src="./styles/icons/link_crimson.svg"
-                    alt=""
-                  />
-                </a>
-                <a
-                  href="https://rinkeby.etherscan.io/address/0xACD6317D2758bf692755D26e2C8037D3aE2109B7"
-                  target="blank"
-                >
-                  <img class="eth" src="./styles/icons/ethereum.svg" alt="" />
-                </a>
+              <div class="links">
+                <a href="https://github.com/juanguren/web3_BookPortal" target="_blank" rel="noopener"><span data-i18n="l_code">Code</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://bookportal.on.fleek.co/" target="_blank" rel="noopener"><span data-i18n="l_live">Live</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://rinkeby.etherscan.io/address/0xACD6317D2758bf692755D26e2C8037D3aE2109B7" target="_blank" rel="noopener">Etherscan <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-          </div>
-          <div class="ts_data project-grid">
-            <img
-              class="project-image"
-              src="https://pbs.twimg.com/media/EqR3JKHXUAAUS90?format=jpg&name=medium"
-              alt="TS"
-            />
-            <div class="project-description">
-              <h3>ThreeData</h3>
-              <p>
-                An API that queries Open Data repositories and sends its data
-                via email.
-              </p>
-              <ul class="project-stack">
-                <li>Typescript</li>
-                <li>Node.js</li>
-                <li>Express.js</li>
-                <li>MongoDB Atlas</li>
-                <li>SendGrid</li>
-              </ul>
-              <div class="link-box">
-                <a href="https://github.com/juanguren/ThreeData" target="blank">
-                  <img class="git" src="./styles/icons/github.svg" alt="" />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="delilah project-grid">
-            <img
-              class="project-image"
-              src="https://github.com/juanguren/Delilah/raw/master/delilah_api.png"
-              alt="Delilah"
-            />
-            <div class="project-description">
-              <h3>Delilah</h3>
-              <p>Complete RESTful API for a food delivery system</p>
-              <ul class="project-stack">
-                <li>Javascript ES6+</li>
-                <li>Node.js</li>
-                <li>Express.js</li>
-                <li>MySQL</li>
-                <li>Swagger</li>
-              </ul>
-              <div class="link-box">
-                <a href="https://github.com/juanguren/Delilah" target="blank">
-                  <img class="git" src="./styles/icons/github.svg" alt="" />
-                </a>
-                <a
-                  href="https://app.swaggerhub.com/apis/juanguren/delilah-resto/1.0.0-oas3"
-                  target="blank"
-                >
-                  <img
-                    class="view-link"
-                    src="./styles/icons/link_crimson.svg"
-                    alt=""
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="gifos project-grid">
-            <img
-              class="project-image"
-              src="https://github.com/juanguren/GifOS/raw/master/assets/screenshots/screen_dark.jpg"
-              alt="gifOS"
-            />
-            <div class="project-description">
+          </article>
+
+          <article class="work-item" data-id="gifos">
+            <div class="pebble"><img src="https://github.com/juanguren/GifOS/raw/master/assets/screenshots/screen_dark.jpg" alt="gifOS screenshot" data-i18n-alt="gifos_alt" loading="lazy" /></div>
+            <div class="work-body">
+              <p class="num" aria-hidden="true">03</p>
               <h3>gifOS</h3>
-              <p>A retro GIF creator & search engine application</p>
-              <ul class="project-stack">
+              <p class="desc" data-i18n="gifos_desc">A retro GIF creator &amp; search engine application</p>
+              <ul class="stack">
                 <li>Javascript ES6+</li>
                 <li>HTML5-CSS3</li>
                 <li>Giphy's API</li>
                 <li>webRTC</li>
               </ul>
-              <div class="link-box">
-                <a
-                  href="https://github.com/juanguren/Typescript_Open-Data"
-                  target="blank"
-                >
-                  <img class="git" src="./styles/icons/github.svg" alt="" />
-                </a>
-                <a href="https://juanguren.github.io/GifOS/" target="blank">
-                  <img
-                    class="view-link"
-                    src="./styles/icons/link_crimson.svg"
-                    alt=""
-                  />
-                </a>
+              <div class="links">
+                <a href="https://github.com/juanguren/GifOS" target="_blank" rel="noopener"><span data-i18n="l_code">Code</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://juanguren.github.io/GifOS/" target="_blank" rel="noopener"><span data-i18n="l_live">Live</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-          </div>
+          </article>
+
+          <svg class="threads" id="threads" aria-hidden="true"></svg>
         </div>
-      </div>
-      <div class="contact" id="contact-section">
-        <h1>Get in Touch</h1>
-        <p>
-          My inbox is always open! <br />
-          Want to chat? <br />
-          Have a good debate, or discuss an opportunity?
-        </p>
-        <button class="email-button">Say Hello!</button>
-        <figure class="quote"><blockquote><p>Another world is not only possible, she is on her way. On a quiet day, I can hear her breathing.</p></blockquote><figcaption>Arundhati Roy</figcaption></figure>
-      </div>
-      <footer>
-        <div class="footer-icons">
-          <a
-            href="https://github.com/juanguren"
-            class="fa-lg fa fa-github"
-            target="blank"
-          ></a>
-          <a
-            href="https://www.linkedin.com/in/juanguren/"
-            class="fa-lg fa fa-linkedin"
-            target="blank"
-          ></a>
-          <a
-            href="https://medium.com/@juanguren"
-            class="fa-lg fa fa-medium"
-            target="blank"
-          ></a>
-          <a
-            href="https://twitter.com/juanguren"
-            class="fa-lg fa fa-twitter"
-            target="blank"
-          ></a>
-        </div>
-        <h4>
-          Built with ❤️‍🔥 by Juan 
-          Felipe Aranguren
-        </h4>
-      </footer>
+      </section>
     </main>
-    <script src="script/logic.js"></script>
+
+    <div class="finale meadow-host" data-stage="3">
+      <canvas class="field" aria-hidden="true"></canvas>
+      <section class="contact" id="contact">
+        <h2 data-i18n="contact_h">Get in <em>Touch</em></h2>
+        <p data-i18n="contact_p">My inbox is always open! <br />Want to chat? <br />Have a good debate, or discuss an opportunity?</p>
+        <a class="btn btn-light" href="mailto:juan_fe_7@live.com" data-i18n="say_hello">Say Hello!</a>
+        <figure class="quote">
+          <blockquote><p data-i18n="quote">Another world is not only possible, she is on her way. On a quiet day, I can hear her breathing.</p></blockquote>
+          <figcaption>Arundhati Roy</figcaption>
+        </figure>
+      </section>
+      <footer>
+        <ul class="socials">
+          <li><a href="https://github.com/juanguren" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/juanguren/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://medium.com/@juanguren" target="_blank" rel="noopener">Medium</a></li>
+          <li><a href="https://twitter.com/juanguren" target="_blank" rel="noopener">Twitter</a></li>
+        </ul>
+        <p class="built" data-i18n="built">Built with ❤️‍🔥 by Juan Felipe Aranguren</p>
+      </footer>
+    </div>
+
+    <script src="assets/site.js"></script>
   </body>
 </html>

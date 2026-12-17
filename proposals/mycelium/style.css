@@ -12,6 +12,15 @@
   --amber: #e9a23b;
   --moss: #9fc27a;
 
+  /* animated by main.js while scrolling */
+  --sky-top: #1d1510;
+  --sky-bottom: #1d1510;
+  --roots: 1;
+  --night: 0;
+  --moon: 0;
+  --hills: 0;
+  --fly: 0;
+
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -29,12 +38,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  background: var(--soil);
+  background: var(--sky-top);
 }
 
 body {
   margin: 0;
-  background: var(--soil);
+  background: transparent;
   color: var(--cream);
   font-family: var(--font-body);
   font-size: 1.125rem;
@@ -42,13 +51,117 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#mycelium {
+/* ---------- The scene: warm soil that turns into night as you scroll ---------- */
+
+.scene {
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+}
+/* interactive mycelium: only alive while the first section is on screen */
+.roots {
+  position: absolute;
+  inset: 0;
+  opacity: var(--roots, 1);
+  transition: opacity 1.2s ease;
+}
+.roots canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
+  transition: opacity 1.8s ease;
+}
+.stars {
+  position: absolute;
+  inset: 0 0 38% 0;
+  opacity: var(--night, 0);
+}
+.stars span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff6dc;
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+.moon {
+  position: absolute;
+  left: 78vw;
+  top: 16vh;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: inset -16px -6px 0 0 #f4ecdc;
+  filter: drop-shadow(0 0 18px rgba(244, 236, 220, 0.5));
+  opacity: var(--moon, 0);
+  transform: translateY(calc((1 - var(--moon, 0)) * 60px)) rotate(-20deg);
+}
+.hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36vh;
+  transform: translateY(calc((1 - var(--hills, 0)) * 105%));
+}
+.hill {
+  position: absolute;
+  border-radius: 50%;
+}
+.hill-back {
+  width: 150%;
+  height: 78%;
+  left: -25%;
+  bottom: -34%;
+  background: #2d2a45;
+}
+.hill-mid {
+  width: 160%;
+  height: 68%;
+  left: -45%;
+  bottom: -38%;
+  background: #211f38;
+}
+.hill-front {
+  width: 150%;
+  height: 54%;
+  left: -5%;
+  bottom: -34%;
+  background: #15142a;
+}
+.fireflies {
+  position: absolute;
+  inset: 0;
+  opacity: var(--fly, 0);
+}
+.firefly {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe9a6;
+  box-shadow: 0 0 10px 4px rgba(255, 233, 166, 0.6);
+  animation: drift var(--d) ease-in-out var(--delay) infinite alternate,
+    blink 3.6s ease-in-out var(--delay) infinite;
+}
+@keyframes drift {
+  to {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
 }
 
 main,
@@ -93,7 +206,7 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 0.9rem var(--pad);
-  background: var(--soil);
+  background: var(--sky-top);
   border-bottom: 1px solid rgba(241, 230, 208, 0.1);
 }
 .brand {
@@ -536,7 +649,8 @@ footer {
   html {
     scroll-behavior: auto;
   }
-  .pulse {
+  .stars span,
+  .firefly {
     animation: none;
   }
   .rotator,

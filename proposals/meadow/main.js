@@ -120,7 +120,7 @@
     }
 
     wind(x, t) {
-      return Math.sin(t * 0.0007 + x * 0.0042) * 0.55 + Math.sin(t * 0.0013 + x * 0.011) * 0.25;
+      return Math.sin(t * 0.00026 + x * 0.0032) * 0.32 + Math.sin(t * 0.00042 + x * 0.007) * 0.1;
     }
 
     release(d, px, py) {
@@ -159,15 +159,28 @@
       ctx.clearRect(0, 0, W, H);
 
       const r = this.canvas.getBoundingClientRect();
-      const px = pointer.x - r.left;
-      const py = pointer.y - r.top;
-      const R = 120;
+      const rawX = pointer.x - r.left;
+      const rawY = pointer.y - r.top;
+      const inside = rawX > -60 && rawX < r.width + 60 && rawY > -160 && rawY < r.height + 60;
+      /* the "breath" follows the pointer with a lag, and fades in and out instead of switching on */
+      if (inside) {
+        if (this.sx === undefined) {
+          this.sx = rawX;
+          this.sy = rawY;
+        }
+        this.sx += (rawX - this.sx) * 0.07;
+        this.sy += (rawY - this.sy) * 0.07;
+      }
+      this.influence = (this.influence || 0) + ((inside ? 1 : 0) - (this.influence || 0)) * 0.06;
+      const px = this.sx === undefined ? -9999 : this.sx;
+      const py = this.sy === undefined ? -9999 : this.sy;
+      const R = 190;
 
       /* dandelions (behind the front grass) */
       this.dandelions.forEach((d) => {
         const target = this.wind(d.x, t) * d.h * 0.22;
-        d.vel += (target - d.bend) * 0.06;
-        d.vel *= 0.84;
+        d.vel += (target - d.bend) * 0.01;
+        d.vel *= 0.85;
         d.bend += d.vel;
         const hx = d.x + d.bend;
         const hy = H - d.h;
@@ -179,8 +192,10 @@
         ctx.strokeStyle = "#5a7a4a";
         ctx.lineWidth = 2.2;
         ctx.beginPath();
+        const mx = d.x + d.bend * 0.05;
         ctx.moveTo(d.x, H + 4);
-        ctx.quadraticCurveTo(d.x + d.bend * 0.1, H - d.h * 0.55, hx, hy);
+        ctx.lineTo(mx, H - d.h * 0.42);
+        ctx.quadraticCurveTo(mx + d.bend * 0.95 * 0.3, H - d.h * 0.72, hx, hy);
         ctx.stroke();
         if (!d.released) {
           ctx.strokeStyle = "rgba(255,250,235,.95)";
@@ -207,13 +222,17 @@
       /* grass */
       let lastColor = "";
       this.blades.forEach((b) => {
-        let target = (this.wind(b.x, t) + Math.sin(t * 0.0021 + b.phase) * 0.12) * b.h * 0.42;
+        let target = (this.wind(b.x, t) + Math.sin(t * 0.0008 + b.phase) * 0.04) * b.h * 0.32;
         const dx = b.x - px;
         const dy = b.base - b.h * 0.5 - py;
         const dist = Math.hypot(dx, dy);
-        if (dist < R) target += Math.sign(dx || 1) * (1 - dist / R) * b.h * 0.95;
-        b.vel += (target - b.bend) * 0.075;
-        b.vel *= 0.82;
+        if (dist < R) {
+          const k = 1 - dist / R;
+          target += Math.sign(dx || 1) * k * k * (3 - 2 * k) * b.h * 0.62 * this.influence;
+        }
+        /* heavily damped spring: eases toward the target without bouncing */
+        b.vel += (target - b.bend) * 0.013;
+        b.vel *= 0.84;
         b.bend += b.vel;
 
         if (b.color !== lastColor) {
@@ -224,10 +243,16 @@
         const y0 = b.base;
         const tx = x0 + b.bend;
         const ty = y0 - b.h;
+        const hy = y0 - b.h * 0.42; /* hinge: below this the blade only leans a little */
+        const hx = x0 + b.bend * 0.05;
+        const cx = hx + b.bend * 0.95 * 0.3;
+        const cy = hy - b.h * 0.3;
         ctx.beginPath();
         ctx.moveTo(x0 - b.w / 2, y0);
-        ctx.quadraticCurveTo(x0 - b.w / 2 + b.bend * 0.18, y0 - b.h * 0.55, tx, ty);
-        ctx.quadraticCurveTo(x0 + b.w / 2 + b.bend * 0.18, y0 - b.h * 0.55, x0 + b.w / 2, y0);
+        ctx.lineTo(hx - b.w * 0.36, hy);
+        ctx.quadraticCurveTo(cx - b.w * 0.36, cy, tx, ty);
+        ctx.quadraticCurveTo(cx + b.w * 0.36, cy, hx + b.w * 0.36, hy);
+        ctx.lineTo(x0 + b.w / 2, y0);
         ctx.fill();
       });
 
