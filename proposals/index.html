@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Redesign proposals</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #f6f5f2;
+        color: #1c1b19;
+      }
+      main {
+        width: min(920px, 100%);
+      }
+      h1 {
+        margin: 0 0 0.25rem;
+        font-size: 1.5rem;
+      }
+      p.sub {
+        margin: 0 0 2rem;
+        color: #6b675f;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.25rem;
+      }
+      a.card {
+        display: block;
+        padding: 1.75rem;
+        border-radius: 14px;
+        text-decoration: none;
+        color: inherit;
+        min-height: 190px;
+        transition: transform 0.15s;
+      }
+      a.card:hover {
+        transform: translateY(-3px);
+      }
+      a.card:focus-visible {
+        outline: 3px solid #1c1b19;
+        outline-offset: 3px;
+      }
+      .warm {
+        background: #2f4a35;
+        color: #f4ecdc;
+      }
+      .bold {
+        background: #d7ff3d;
+        border: 2px solid #0f0f0e;
+        box-shadow: 6px 6px 0 #0f0f0e;
+        color: #0f0f0e;
+      }
+      .cycle {
+        margin: 2rem 0 0.9rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #6b675f;
+      }
+      .c-myc {
+        background: #1d1510;
+        color: #f1e6d0;
+        border: 2px solid #e9a23b;
+      }
+      .c-day {
+        background: linear-gradient(180deg, #f2c58a, #d9795a 55%, #3a2c45);
+        color: #2b2118;
+      }
+      .c-mea {
+        background: linear-gradient(180deg, #f9e4bd 0%, #f1c48f 55%, #6f8b58 56%, #2f4a35);
+        color: #2b2118;
+      }
+      .label {
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.75;
+      }
+      h2 {
+        margin: 0.4rem 0 0.6rem;
+        font-size: 1.6rem;
+      }
+      a.card p {
+        margin: 0;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Redesign proposals</h1>
+      <p class="sub">Same content, different directions. Pick one, or mix.</p>
+      <h3 class="cycle">Cycle 2 · more experimental, still warm &amp; regenerative</h3>
+      <div class="grid">
+        <a class="card c-myc" href="mycelium/">
+          <span class="label">2A</span>
+          <h2>Mycelium</h2>
+          <p>
+            Dark soil with a living fungal network that grows toward your cursor. Projects are
+            nodes; shared technologies are the threads between them.
+          </p>
+        </a>
+        <a class="card c-day" href="daylight/">
+          <span class="label">2B</span>
+          <h2>A whole day</h2>
+          <p>
+            The sunrise illustration becomes the whole page. Scroll and the sun crosses the sky,
+            from dawn to a firefly night.
+          </p>
+        </a>
+        <a class="card c-mea" href="meadow/">
+          <span class="label">2C</span>
+          <h2>Meadow</h2>
+          <p>
+            Living grass that parts around your pointer, dandelions you can blow, and pebble-shaped
+            project images.
+          </p>
+        </a>
+      </div>
+      <h3 class="cycle">Cycle 1</h3>
+      <div class="grid">
+        <a class="card warm" href="warm/">
+          <span class="label">Proposal A</span>
+          <h2>Warm &amp; organic</h2>
+          <p>
+            Paper grain, a sunrise over geometric hills, soft serif type and leaf-shaped cards.
+          </p>
+        </a>
+        <a class="card bold" href="bold/">
+          <span class="label">Proposal B</span>
+          <h2>Bold &amp; experimental</h2>
+          <p>
+            Oversized type that follows your pointer, a project index with live previews, hard
+            shadows.
+          </p>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>
