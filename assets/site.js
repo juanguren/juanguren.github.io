@@ -69,7 +69,7 @@
     contact_h: "¡Estamos en <em>Contacto</em>!",
     contact_p:
       "Mi bandeja de entrada siempre está abierta. <br />¿Quieres charlar? <br />¿Tener un buen debate o hablar de una oportunidad?",
-    say_hello: "¡Hola 👋!",
+    say_hello: "¡Hola! 👋",
     quote: "Otro mundo no solo es posible, ya está en camino. En un día tranquilo, puedo escucharla respirando.",
     built: "Hecho con ❤️‍🔥 por Juan Felipe Aranguren",
   };
