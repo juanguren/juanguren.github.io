@@ -816,6 +816,13 @@ h2 em {
   border: 1px solid rgba(43, 33, 24, 0.2);
   border-radius: 2.2rem 0.8rem 2.2rem 0.8rem;
 }
+/* group photo: 4:3, shown whole, a bit smaller than the column */
+.work-item .pebble.is-shot.is-photo {
+  aspect-ratio: 4 / 3;
+  width: 84%;
+  justify-self: center;
+  margin-inline: auto;
+}
 .work-item:hover .pebble.is-shot {
   border-radius: 0.8rem 2.2rem 0.8rem 2.2rem;
 }

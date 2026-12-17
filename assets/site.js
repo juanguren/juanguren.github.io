@@ -52,7 +52,7 @@
     about_rest:
       "Practicante activo de Vipassana. Me encanta compartir historias, respirar, cantar, bailar y andar en bicicleta por las montañas. Actualmente aprendo sobre construcción de comunidad, narrativas, economías del bienestar y escritura creativa. ⚡",
     work_h: "Algunas Cosas <em>Que He Construido</em>",
-    kindo_alt: "Logo de Kindo",
+    kindo_alt: "Encuentro de la comunidad Kindo, “Somos fruto y raíz”",
     kindo_desc:
       "Comunidad hispanohablante y catalizador de regeneración. Mostramos historias de personas que construyen hoy un futuro regenerativo. <br />Luego nos asociamos con ellas para generar cambio.",
     kindo_t1: "Esperanza",
