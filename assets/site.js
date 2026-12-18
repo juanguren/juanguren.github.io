@@ -37,9 +37,9 @@
     nav_work: "Trabajo",
     nav_contact: "Contacto",
     hello: "Hola, soy",
-    tagline: "Historias, comunidades y sistemas regenerativos para",
+    tagline: "Historias, comunidades y sistemas regenerativos por",
     intro:
-      "Soy un <b>Narrador de Historias, Estratega Narrativo e Ingeniero</b> guiado por un propósito. Me atraen los sistemas de impacto positivo a través del amor, la cultura, la empatía, la sabiduría ancestral, la tecnología y la economía y, en general, la esperanza infinita.",
+      "Soy un <b>Narrador de Historias, Estratega Narrativo e Ingeniero de Software</b> inspirado por la belleza del mundo. Me atraen los sistemas de impacto positivo a través del amor, la cultura, la empatía, la sabiduría ancestral, la tecnología y la economía y, en general, la esperanza infinita.",
     get_in_touch: "Ponte en contacto",
     resume: "Currículum",
     hint_day: "Pasa entre el pasto. Haz clic para soplar las semillas.",
@@ -85,7 +85,7 @@
     es: {
       title: "Juan Felipe Aranguren | Narrador de Historias, Estratega Narrativo e Ingeniero",
       desc: "Juan Felipe Aranguren: narrador de historias, estratega narrativo e ingeniero guiado por un propósito, que crea y escala sistemas positivos.",
-      words: ["el impacto.", "el bien.", "el propósito."],
+      words: ["impacto.", "justicia.", "propósito."],
       toNight: "Cambiar al modo nocturno",
       toDay: "Cambiar al modo diurno",
       toLang: "Switch to English",
