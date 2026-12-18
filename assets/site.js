@@ -152,6 +152,8 @@
   window.addEventListener(
     "pointermove",
     (e) => {
+      /* a finger dragging to scroll must not push the grass: only mouse and pen do */
+      if (e.pointerType === "touch") return;
       pointer.x = e.clientX;
       pointer.y = e.clientY;
     },
@@ -733,14 +735,34 @@
     root.style.setProperty("--roots", on ? "1" : "0");
   };
 
-  window.addEventListener("pointerdown", (e) => {
-    if (e.target.closest && e.target.closest("a, button, input, textarea, .work-item, .site-header")) return;
+  const activate = (x, y) => {
     if (theme === "day") {
-      meadows.forEach((m) => m.onPointerDown(e.clientX, e.clientY));
+      meadows.forEach((m) => m.onPointerDown(x, y));
     } else if (heroOn) {
-      plant(e.clientX, e.clientY);
+      plant(x, y);
       if (reduce) for (let i = 0; i < 300; i++) stepAll();
     }
+  };
+  /* mouse: acts on press. Touch: only a quick tap acts, never a scroll or drag. */
+  let tap = null;
+  window.addEventListener("pointerdown", (e) => {
+    if (e.target.closest && e.target.closest("a, button, input, textarea, .work-item, .site-header")) return;
+    if (e.pointerType === "touch") {
+      tap = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
+      return;
+    }
+    activate(e.clientX, e.clientY);
+  });
+  window.addEventListener("pointerup", (e) => {
+    if (!tap || e.pointerId !== tap.id) return;
+    const quick = performance.now() - tap.t < 500;
+    const still = Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 12;
+    const start = tap;
+    tap = null;
+    if (quick && still) activate(start.x, start.y);
+  });
+  window.addEventListener("pointercancel", () => {
+    tap = null; /* the browser took the gesture to scroll the page */
   });
 
   /* ---- threads between the projects (night) ---- */
