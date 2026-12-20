@@ -819,6 +819,7 @@
         if (reduce) m.draw(0);
       });
     }
+    window.dispatchEvent(new CustomEvent("jfa:theme", { detail: theme }));
   };
 
   const setTheme = (t) => {
@@ -875,6 +876,9 @@
     },
     { passive: true }
   );
+
+  /* read-only hook for the optional animal proposals (assets/critter.js, loaded only with ?critter=) */
+  window.JFA = { meadows, theme: () => theme, textAt: (x, y) => !!textAt(x, y) };
 
   applyLang();
   sizeLayers();
