@@ -412,44 +412,68 @@ main,
   }
 }
 
-/* day / night: a sun that becomes a moon */
+/* day / night: vertical, day on top, night below. The knob is the sun up top and
+   slides down to become the moon; the other pole stays faintly drawn as a hint. */
 .theme-toggle {
-  width: 3.7rem;
+  width: 2.1rem;
+  height: 3.7rem;
+  --knob: 1.4rem;
+  --travel: 1.5rem;
 }
 .knob {
   position: absolute;
-  top: 50%;
-  left: 0.22rem;
-  width: 1.4rem;
-  height: 1.4rem;
+  top: 0.32rem;
+  left: 50%;
+  width: var(--knob);
+  height: var(--knob);
   border-radius: 50%;
-  transform: translateY(-50%);
+  transform: translateX(-50%);
+  z-index: 1;
   /* a setting sun: ember orange fading into deep red */
   background: radial-gradient(circle at 38% 34%, #ffc27a 0%, #f4812f 38%, #d9472a 74%, #a82a22 100%);
   box-shadow: 0 0 0.9rem rgba(226, 92, 46, 0.75);
   transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.6s, box-shadow 0.6s;
 }
 :root[data-theme="night"] .knob {
-  transform: translate(1.6rem, -50%) rotate(-25deg);
+  transform: translate(-50%, var(--travel)) rotate(-25deg);
   background: transparent;
   box-shadow: inset -0.42rem -0.14rem 0 0 #f4ecdc, 0 0 0.9rem rgba(244, 236, 220, 0.4);
 }
-/* a few tiny stars appear in the night track */
+/* bottom pole: a faint crescent moon (what the toggle leads to, by day) */
 .theme-toggle::before {
   content: "";
   position: absolute;
-  left: 0.7rem;
-  top: 0.55rem;
-  width: 2px;
-  height: 2px;
+  left: 50%;
+  bottom: 0.4rem;
+  width: 1.05rem;
+  height: 1.05rem;
   border-radius: 50%;
-  background: #fff6dc;
-  box-shadow: 0.45rem 0.55rem 0 0 #fff6dc, 0.95rem -0.05rem 0 0 #fff6dc, 1.15rem 0.6rem 0 -0.4px #fff6dc;
-  opacity: 0;
+  transform: translateX(-50%) rotate(-25deg);
+  box-shadow: inset -0.34rem -0.1rem 0 0 rgba(122, 52, 28, 0.55);
+  opacity: 0.8;
   transition: opacity 0.6s;
 }
 :root[data-theme="night"] .theme-toggle::before {
-  opacity: 0.85;
+  opacity: 0;
+}
+/* top pole: a faint sun with a few rays (what the toggle leads to, by night) + stars */
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.62rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: #f0a85c;
+  box-shadow: 0 0 0 0.16rem rgba(240, 168, 92, 0.25), 0 0 0.5rem 0.1rem rgba(240, 168, 92, 0.55), -0.62rem 0.95rem 0 -0.22rem #fff6dc,
+    0.6rem 0.6rem 0 -0.23rem #fff6dc, 0.5rem 1.35rem 0 -0.24rem #fff6dc;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+:root[data-theme="night"] .theme-toggle::after {
+  opacity: 0.9;
 }
 
 /* language: a blob that slides between EN and ES */
@@ -1172,6 +1196,28 @@ footer {
   .toggles {
     order: 2;
     margin-left: 0;
+  }
+  .theme-toggle {
+    width: 1.85rem;
+    height: 3.05rem;
+    --knob: 1.15rem;
+    --travel: 1.25rem;
+  }
+  .theme-toggle::before {
+    width: 0.85rem;
+    height: 0.85rem;
+    bottom: 0.32rem;
+    box-shadow: inset -0.28rem -0.08rem 0 0 rgba(122, 52, 28, 0.55);
+  }
+  .theme-toggle::after {
+    top: 0.5rem;
+    width: 0.42rem;
+    height: 0.42rem;
+    box-shadow: 0 0 0 0.13rem rgba(240, 168, 92, 0.25), 0 0 0.45rem 0.08rem rgba(240, 168, 92, 0.55), -0.5rem 0.8rem 0 -0.2rem #fff6dc,
+      0.5rem 0.5rem 0 -0.21rem #fff6dc, 0.42rem 1.12rem 0 -0.22rem #fff6dc;
+  }
+  :root[data-theme="night"] .knob {
+    box-shadow: inset -0.34rem -0.1rem 0 0 #f4ecdc, 0 0 0.9rem rgba(244, 236, 220, 0.4);
   }
   .site-header nav {
     order: 3;
