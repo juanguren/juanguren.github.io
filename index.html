@@ -175,16 +175,6 @@
     </div>
 
     <script src="assets/site.js"></script>
-    <script>
-      /* Optional proposals: ?critter=bee | copeton | aguila (nothing loads without it) */
-      (function () {
-        var m = /[?&]critter=(bee|copeton|aguila)/.exec(location.search);
-        if (!m) return;
-        var s = document.createElement("script");
-        s.src = "assets/critter.js";
-        s.dataset.kind = m[1];
-        document.body.appendChild(s);
-      })();
-    </script>
+    <script src="assets/bee.js"></script>
   </body>
 </html>

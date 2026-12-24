@@ -176,6 +176,7 @@
       this.blades = [];
       this.seeds = [];
       this.dandelions = [];
+      this.flowers = [];
       this.flies = [];
       this.W = 0;
       this.H = 0;
@@ -212,7 +213,7 @@
           this.blades.push({
             x,
             base: H + 4,
-            h: maxH * rand(0.45, 1) * (0.62 + (l / layers) * 0.38),
+            h: maxH * 0.9 * rand(0.45, 1) * (0.62 + (l / layers) * 0.38), /* grass 10% lower; dandelions keep their height (still based on maxH) */
             w: rand(3, 6.5),
             color: pal[l],
             bend: 0,
@@ -222,15 +223,33 @@
         }
       }
 
-      /* three dandelions, taller than the grass so the seed heads show above it */
+      /* two dandelions, taller than the grass so the seed heads show above it, and three
+         flowers about 28% lower than the dandelions so they never compete with them */
       this.dandelions = [];
+      this.flowers = [];
       if (this.stage === 1) {
-        const fr = small() ? [0.3, 0.6, 0.88] : [0.5, 0.71, 0.9];
+        const sm = small();
+        const fr = sm ? [0.6, 0.88] : [0.71, 0.9];
         fr.forEach((f) => {
-          const h = maxH * (small() ? rand(1.15, 1.35) : rand(1.15, 1.6));
+          const h = maxH * (sm ? rand(1.15, 1.35) : rand(1.15, 1.6));
           const seeds = [];
           for (let i = 0; i < 22; i++) seeds.push({ a: (i / 22) * Math.PI * 2 + rand(-0.1, 0.1), l: rand(11, 16) });
           this.dandelions.push({ x: W * f, h, seeds, released: false, regrow: 0, bend: 0, vel: 0 });
+        });
+        const dh = this.dandelions.reduce((a, d) => a + d.h, 0) / this.dandelions.length;
+        const spots = sm ? [0.3, 0.45, 0.74] : [0.5, 0.6, 0.81]; /* one in the old left spot, one on each side of the middle dandelion */
+        const tints = ["#e4795c", "#ec8fa0", "#a690d4"];
+        spots.forEach((f, i) => {
+          this.flowers.push({
+            x: W * (f + rand(-0.008, 0.008)),
+            h: dh * 0.72 * rand(0.95, 1.05),
+            r: sm ? 7.5 : 9.5,
+            color: tints[i],
+            rot: rand(0, 6.28),
+            leaf: Math.random() < 0.5 ? -1 : 1,
+            bend: 0,
+            vel: 0,
+          });
         });
       }
 
@@ -341,6 +360,47 @@
         ctx.beginPath();
         ctx.arc(hx, hy, 3, 0, 6.28);
         ctx.fill();
+      });
+
+      /* flowers (also behind the front grass): stem, one leaf, six rounded petals */
+      this.flowers.forEach((f) => {
+        const target = this.wind(f.x, t) * f.h * 0.22;
+        f.vel += (target - f.bend) * 0.01;
+        f.vel *= 0.85;
+        f.bend += f.vel;
+        const hx = f.x + f.bend;
+        const hy = H - f.h;
+        const mx = f.x + f.bend * BASE_SWAY;
+        ctx.strokeStyle = "#5a7a4a";
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(f.x, H + 4);
+        ctx.lineTo(mx, H - f.h * HINGE);
+        ctx.quadraticCurveTo(mx + (f.bend - f.bend * BASE_SWAY) * 0.3, H - f.h * 0.72, hx, hy);
+        ctx.stroke();
+        ctx.fillStyle = "#5f8450";
+        ctx.beginPath();
+        ctx.ellipse(f.x + f.bend * 0.12 + f.leaf * 6, H - f.h * 0.5, 7.5, 2.7, f.leaf * -0.55, 0, 6.28);
+        ctx.fill();
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.rotate(f.rot + f.bend * 0.012);
+        ctx.fillStyle = f.color;
+        for (let i = 0; i < 6; i++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.ellipse(f.r * 0.72, 0, f.r * 0.62, f.r * 0.42, 0, 0, 6.28);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#f4c95d";
+        ctx.beginPath();
+        ctx.arc(0, 0, f.r * 0.36, 0, 6.28);
+        ctx.fill();
+        ctx.fillStyle = "rgba(122,82,30,.55)";
+        ctx.beginPath();
+        ctx.arc(0, 0, f.r * 0.14, 0, 6.28);
+        ctx.fill();
+        ctx.restore();
       });
 
       /* grass */
