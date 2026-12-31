@@ -111,6 +111,16 @@
     langBtn.setAttribute("lang", lang === "en" ? "es" : "en");
   };
 
+  /* every word sits in the same grid cell, only one is visible: the box is always as wide as the
+     longest word, so the line breaks the same way for all of them and nothing below ever moves */
+  const renderWords = () => {
+    rotator.innerHTML = TEXT[lang].words.map((w, i) => `<span${i === wordIndex ? ' class="on"' : ""}>${w}</span>`).join("");
+  };
+  const showWord = (i) => {
+    wordIndex = i;
+    [...rotator.children].forEach((el, j) => el.classList.toggle("on", j === i));
+  };
+
   const applyLang = () => {
     root.lang = lang;
     const es = lang === "es";
@@ -121,7 +131,7 @@
     ariaEls.forEach((el) => el.setAttribute("aria-label", es && ES[el.dataset.i18nAria] ? ES[el.dataset.i18nAria] : el.dataset.en));
     document.title = TEXT[lang].title;
     if (metaDesc) metaDesc.setAttribute("content", TEXT[lang].desc);
-    if (rotator) rotator.textContent = TEXT[lang].words[wordIndex];
+    if (rotator) renderWords();
     refreshLabels();
   };
 
@@ -130,8 +140,7 @@
     setInterval(() => {
       rotator.classList.add("is-out");
       setTimeout(() => {
-        wordIndex = (wordIndex + 1) % TEXT[lang].words.length;
-        rotator.textContent = TEXT[lang].words[wordIndex];
+        showWord((wordIndex + 1) % TEXT[lang].words.length);
         rotator.classList.remove("is-out");
       }, 350);
     }, 2200);

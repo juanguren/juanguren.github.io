@@ -660,10 +660,17 @@ main,
   margin-top: 1.5rem;
 }
 .rotator {
-  display: inline-block;
+  display: inline-grid;
   font-style: italic;
   color: var(--accent);
   transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+}
+.rotator > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.rotator > span.on {
+  visibility: visible;
 }
 .rotator.is-out {
   opacity: 0;
